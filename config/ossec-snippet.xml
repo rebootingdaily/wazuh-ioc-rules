@@ -1,5 +1,5 @@
-<!-- Add this line inside the <ruleset> section of /var/ossec/etc/ossec.conf -->
-<!-- (do not upload your whole ossec.conf anywhere) -->
+<!-- Add only the <list> line below to the <ruleset> section that is already in your /var/ossec/etc/ossec.conf. -->
+<!-- Do not add a second <ruleset> section. -->
 <ruleset>
   <list>etc/lists/lab-bad-ips</list>
 </ruleset>
