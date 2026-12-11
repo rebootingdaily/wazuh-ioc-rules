@@ -1,0 +1,12 @@
+<!-- Decoder for a made-up "proxy-lab" log format used in my lab. -->
+<!-- Example line: Dec 10 01:02:03 proxy proxy-lab: GET http://evil-example.test/login from 198.51.100.7 -->
+
+<decoder name="proxy-lab">
+  <program_name>proxy-lab</program_name>
+</decoder>
+
+<decoder name="proxy-lab-fields">
+  <parent>proxy-lab</parent>
+  <regex type="pcre2">^(\w+) https?://([^/:?#\s]+)(?::\d+)?(\S*) from (\S+)\s*$</regex>
+  <order>action,dsthost,url_rest,srcip</order>
+</decoder>
