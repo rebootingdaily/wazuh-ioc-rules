@@ -1,0 +1,25 @@
+<!-- Lab IOC rules for Wazuh (custom rule IDs 100110 and 100120). -->
+<!-- Lab use only: every domain and IP below is a reserved example. -->
+
+<!-- retired after Entry 3: <group name="local,threat_intel,">
+  <rule id="100100" level="10">
+    <match>evil-example.test|bad-domain-demo.test</match>
+    <description>Lab IOC match: log line contains a domain from my fake IOC list.</description>
+  </rule>
+</group> -->
+
+<group name="local,threat_intel,">
+  <rule id="100110" level="10">
+    <if_group>sshd</if_group>
+    <list field="srcip" lookup="address_match_key">etc/lists/lab-bad-ips</list>
+    <description>Lab IOC match: SSH event from an IP on my lab bad-IP list.</description>
+  </rule>
+</group>
+
+<group name="local,threat_intel,">
+  <rule id="100120" level="10">
+    <program_name>proxy-lab</program_name>
+    <field name="dsthost" type="pcre2">(?i)^(?:[a-z0-9-]+\.)*(?:evil-example\.test|bad-domain-demo\.test)$</field>
+    <description>Lab IOC match: destination host is on my fake IOC list (parsed field match).</description>
+  </rule>
+</group>
